@@ -17,6 +17,9 @@ if (WORD.trim().length === 0) {
 if (/\s/.test(WORD)) {
   throw new Error("Entry must be exactly one word.");
 }
+if (!/^[A-Za-z]+$/.test(WORD)) {
+  throw new Error("Entry must contain only letters (A-Z).");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
